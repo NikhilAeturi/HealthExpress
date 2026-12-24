@@ -8,7 +8,7 @@
   "owner": "founder",
   "runtime": "quickjs",
   "compatibilityDate": "2026-12-24",
-  "entry": "index.js",
+  "entry": "index.py",
   "memoryLimitMb": 64,
   "license": "MIT",
   "pure": true,
