@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "econara.deploy.v1",
+  "kind": "deploy_module",
+  "name": "healthexpress",
+  "version": "1.0.0",
+  "category": "custom",
+  "description": "Custom backend action for HealthExpress",
+  "owner": "founder",
+  "runtime": "quickjs",
+  "compatibilityDate": "2026-12-24",
+  "entry": "index.js",
+  "memoryLimitMb": 64,
+  "license": "MIT",
+  "pure": true,
+  "actions": [
+    {
+      "actionName": "run_logic",
+      "description": "Custom backend action for HealthExpress",
+      "entryExport": "default",
+      "reversibilityClass": "reversible",
+      "who": {
+        "requiredRoles": [
+          "founder"
+        ],
+        "minTrustLevel": "medium",
+        "agentAccessDefault": "prepare_for_review"
+      },
+      "what": {
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "when": {
+        "timeoutMs": 3000
+      },
+      "which": {
+        "readKeys": [],
+        "writeKeys": [],
+        "dynamicKeyTemplates": [],
+        "pure": true
+      },
+      "mcp": {
+        "expose": true
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "kind": "manual",
+      "actionName": "run_logic"
+    }
+  ]
+}
